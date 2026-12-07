@@ -1,36 +1,24 @@
 # Nextbit
 
-**European AI inference for open-weight LLMs.**
+**European AI inference for open-weight LLMs.** Your AI on open models. Made in Europe.
 
-Nextbit (NEXTBIT 256, S.L., Valencia, Spain) serves open-weight models such as Gemma, Qwen, DeepSeek and GLM through an OpenAI- and Anthropic-compatible API.
+Nextbit (NEXTBIT 256, S.L.) runs open-weight models on our own infrastructure. The API is compatible with OpenAI and Anthropic: change the base URL and the API key. 12 models, 8 of them on the EU-only endpoint. We process trillions of tokens. Top 5 in daily volume in the EU.
 
-- **Serverless inference**: billed per token, no minimums
-- **Dedicated endpoints**: single-tenant, fixed monthly fee
-- **Fine-tuning** and **GPU cloud**
-- **Private deployments** in your cloud or on-premise
-- **EU-only endpoint** (`eu.api.nextbit256.com`): model inference runs exclusively on servers in the EU, with zero data retention of request content
+- **Serverless inference:** billed per token, no minimums
+- **Dedicated endpoints:** fixed monthly fee
+- **AI Cloud:** GPUs and VMs on our own infrastructure in Spain
+- **EU-only endpoint** (`https://eu.api.nextbit256.com/v1`): inference runs only on servers in the EU; request content is processed in memory and not stored
 - GDPR data processing agreement and EU AI Act model documentation
 
 ## Quickstart
 
-Any OpenAI-compatible client works: change the base URL and the API key.
-
 ```python
 from openai import OpenAI
-
-client = OpenAI(
-    base_url="https://eu.api.nextbit256.com/v1",
-    api_key="YOUR_API_KEY",
-)
-
-response = client.chat.completions.create(
-    model="gemma3:27b",
-    messages=[{"role": "user", "content": "Hello!"}],
-)
-print(response.choices[0].message.content)
+client = OpenAI(base_url="https://eu.api.nextbit256.com/v1", api_key="YOUR_API_KEY")
+print(client.chat.completions.create(model="qwen3:14b", messages=[{"role": "user", "content": "Hello!"}]).choices[0].message.content)
 ```
 
-Models marked **EU** in the catalogue are available on the EU-only endpoint; models marked **Multi** run on the global endpoint (`api.nextbit256.com`).
+The same call works on the global endpoint with `base_url="https://api.nextbit256.com/v1"`. Use a model ID from the catalogue.
 
 ## Links
 
